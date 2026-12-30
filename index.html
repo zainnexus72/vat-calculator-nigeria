@@ -708,5 +708,51 @@ footer.site li{margin-bottom:8px}
   });
 })();
 </script>
+<!-- Mobile ad-placement polish 2026-12-30 (enemy-eye pass from Zain's screen recording) -->
+<style>
+/* Result rows: amounts never split mid-number; wrap only between label and amount */
+.rows li,.row{flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:2px}
+.rows li>:first-child,.row>:first-child,dt{flex:1 1 auto;min-width:0}
+.rows li>:last-child,.rows b,.row b,dd{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;word-break:normal;text-align:right;font-variant-numeric:tabular-nums}
+.split strong{white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+.big,.total,.net,.result-total,.result-main .value{white-space:nowrap;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
+/* Tables fit 390px without clipping; numeric cells never split */
+.tablewrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table{max-width:100%}
+th:first-child,td:first-child{white-space:normal;overflow-wrap:break-word}
+td:last-child,th:last-child{white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+/* Ad slots: exact size, centred, clean margins, no padding pushing creative out */
+[data-ad-size]{margin:20px auto;padding:0;max-width:100%;box-sizing:border-box}
+[data-ad-size="728x90"]{width:min(728px,100%);height:90px}
+[data-ad-size="300x250"]{width:min(300px,100%);height:250px}
+[data-ad-size="320x50"]{width:min(320px,100%);height:50px}
+[data-ad-size="160x600"]{width:160px;height:600px}
+[data-ad-size]:has(>iframe){border-color:transparent;background:transparent}
+[data-ad-size] iframe{display:block;border:0;margin:0 auto;max-width:100%}
+/* Header leaderboard breathing room before hero kicker/title */
+.hero{padding-top:12px}
+/* Sticky bottom ad: footer fully reachable, safe-area aware, 44px close */
+body{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+footer{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.sticky-ad,.stickyad,.ad-sticky{margin:0;bottom:env(safe-area-inset-bottom,0px)}
+.sticky-ad button,.stickyad button,.ad-sticky button,.ad-close{min-width:44px;min-height:44px;width:44px;height:44px;z-index:2;padding:0}
+#closeStickyAd{font-size:.72rem}
+/* Tap targets */
+input:not([type="checkbox"]):not([type="radio"]),select,summary{min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){
+  [data-ad-size="728x90"]{width:min(320px,100%);height:50px}
+  .sticky-ad,.stickyad,.ad-sticky{height:50px}
+    body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  .hero{padding-top:8px}
+  table{min-width:0;font-size:.88rem}
+  th,td{padding:8px 4px}
+  th:not(:first-child),td:not(:first-child){white-space:nowrap}
+  .rows li>:last-child,.rows b,.row b,dd,td:last-child{font-size:.95rem}
+  .big,.total,.net,.result-total,.result-main .value{font-size:clamp(1.45rem,7.2vw,1.9rem)}
+  .split{grid-template-columns:1fr 1fr}
+  .split strong{font-size:.95rem}
+}
+</style>
 </body>
 </html>

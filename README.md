@@ -48,3 +48,5 @@ Also verified: JS syntax (`node --check`), no duplicate IDs (34 IDs), JSON-LD pa
 - Live mobile verification at 390px after deploy (buttons, toggle, sticky close, no overflow) before calling it done.
 
 - Ads implemented locally 2026-12-30: real Adsterra clean banner units (728x90/300x250/320x50/160x600) in all 13 slots via same-origin `ad-frame.html` (key/size whitelist validation). Pending: push, deploy, live verification. Note: Adsterra has no finance category (Other used) and no gambling blocklist control was found; adult ads OFF. Gambling is not claimed blocked.
+
+- Mobile ad-placement polish 2026-12-30: result amounts nowrap (no mid-number splits), tables fit 390px, sticky-ad footer padding + safe-area, exact-size centred ad slots, 44px tap targets. Pending: push, deploy, live mobile check.
