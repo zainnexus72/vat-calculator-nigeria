@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Advertisement</title>
+<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{display:flex;align-items:center;justify-content:center}</style>
+</head>
+<body>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var key=q.get('key')||'';
+  var w=q.get('width')||'', h=q.get('height')||'';
+  var allowed={'728x90':1,'300x250':1,'320x50':1,'160x600':1};
+  if(!/^[a-f0-9]{32}$/.test(key)) return;
+  if(!allowed[w+'x'+h]) return;
+  window.atOptions={'key':key,'format':'iframe','height':Number(h),'width':Number(w),'params':{}};
+  var c=document.createElement('div');
+  c.id='container-'+key;
+  document.body.appendChild(c);
+  var s=document.createElement('script');
+  s.src='//www.highperformanceformat.com/'+key+'/invoke.js';
+  s.async=true;
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

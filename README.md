@@ -44,6 +44,7 @@ Also verified: JS syntax (`node --check`), no duplicate IDs (34 IDs), JSON-LD pa
 ## TODOs before launch
 - Replace placeholder URL everywhere if Cloudflare assigns a suffixed subdomain; re-check canonical, OG, sitemap, robots, cross-links.
 - Add the real Google Search Console verification meta tag at the marked TODO comment in `index.html` (same tag on all seven sites; do not invent one).
-- Replace the 13 placeholder ad containers with real Adsterra banner units via the same-origin ad-frame pattern from the method (clean banners only; adult/popunder/social/native/push/smartlink OFF). No keys exist yet — none were invented.
 - Re-verify VAT rate/lists and the reported 1 Jan 2027 modification order at launch; update the checked date.
 - Live mobile verification at 390px after deploy (buttons, toggle, sticky close, no overflow) before calling it done.
+
+- Ads implemented locally 2026-12-30: real Adsterra clean banner units (728x90/300x250/320x50/160x600) in all 13 slots via same-origin `ad-frame.html` (key/size whitelist validation). Pending: push, deploy, live verification. Note: Adsterra has no finance category (Other used) and no gambling blocklist control was found; adult ads OFF. Gambling is not claimed blocked.
