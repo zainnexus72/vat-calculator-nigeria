@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">VAT Calculator Nigeria</title>
+  <desc id="desc">Add or remove 7.5 percent VAT from a Nigerian invoice amount in naira.</desc>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="36" y="36" width="1128" height="558" rx="36" fill="none" stroke="#000000" stroke-width="6"/>
+  <!-- Logo mark: percent sign in a black rounded square -->
+  <g transform="translate(96 96)">
+    <rect width="150" height="150" rx="34" fill="#000000"/>
+    <circle cx="52" cy="52" r="17" fill="none" stroke="#ffffff" stroke-width="12"/>
+    <circle cx="98" cy="98" r="17" fill="none" stroke="#ffffff" stroke-width="12"/>
+    <path d="M106 36 44 114" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <text x="96" y="350" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" fill="#000000">VAT Calculator</text>
+  <text x="96" y="442" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" fill="#000000">Nigeria</text>
+  <text x="96" y="516" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#333333">Add or remove 7.5% VAT instantly</text>
+  <!-- Invoice card -->
+  <g transform="translate(760 120)">
+    <rect width="330" height="390" rx="24" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+    <text x="34" y="66" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#000000">INVOICE</text>
+    <line x1="34" y1="92" x2="296" y2="92" stroke="#000000" stroke-width="3"/>
+    <text x="34" y="146" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#333333">Net</text>
+    <text x="296" y="146" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#000000">₦200,000</text>
+    <text x="34" y="202" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#333333">VAT 7.5%</text>
+    <text x="296" y="202" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#000000">₦15,000</text>
+    <line x1="34" y1="238" x2="296" y2="238" stroke="#000000" stroke-width="3"/>
+    <text x="34" y="298" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#000000">Total</text>
+    <text x="296" y="298" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#000000">₦215,000</text>
+    <rect x="34" y="326" width="262" height="40" rx="20" fill="#000000"/>
+    <text x="165" y="354" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">× 1.075</text>
+  </g>
+</svg>

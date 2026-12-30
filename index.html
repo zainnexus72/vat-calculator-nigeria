@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAT Calculator Nigeria — Add or Remove 7.5% VAT</title>
+<meta name="description" content="Free Nigeria VAT calculator: add 7.5% VAT to a price or remove VAT from a VAT-inclusive total. See net amount, VAT and invoice total instantly in naira.">
+<link rel="canonical" href="https://vat-calculator-nigeria.pages.dev/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VAT Calculator Nigeria">
+<meta property="og:title" content="VAT Calculator Nigeria — Add or Remove 7.5% VAT">
+<meta property="og:description" content="Add 7.5% VAT or work backwards from a VAT-inclusive price. Instant net, VAT and gross breakdown for Nigerian invoices.">
+<meta property="og:url" content="https://vat-calculator-nigeria.pages.dev/">
+<meta property="og:image" content="https://vat-calculator-nigeria.pages.dev/og.svg">
+<meta property="og:image:alt" content="VAT Calculator Nigeria — 7.5 percent VAT added to a naira invoice">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VAT Calculator Nigeria — Add or Remove 7.5% VAT">
+<meta name="twitter:description" content="Instant Nigeria VAT breakdown: amount ex-VAT, VAT at 7.5%, and total incl. VAT.">
+<meta name="twitter:image" content="https://vat-calculator-nigeria.pages.dev/og.svg">
+<meta name="twitter:image:alt" content="VAT Calculator Nigeria — 7.5 percent VAT added to a naira invoice">
+<!-- TODO: add the Google Search Console site-verification meta tag here (same tag on all seven sites) once Search Console is set up. Do not invent a tag. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='22' cy='22' r='7' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='42' cy='42' r='7' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M45 15 19 49' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vat-calculator-nigeria.pages.dev/#organization",
+      "name": "VAT Calculator Nigeria",
+      "url": "https://vat-calculator-nigeria.pages.dev/",
+      "logo": "https://vat-calculator-nigeria.pages.dev/og.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vat-calculator-nigeria.pages.dev/#website",
+      "name": "VAT Calculator Nigeria",
+      "url": "https://vat-calculator-nigeria.pages.dev/",
+      "publisher": { "@id": "https://vat-calculator-nigeria.pages.dev/#organization" },
+      "inLanguage": "en-NG"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vat-calculator-nigeria.pages.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "VAT Calculator Nigeria", "item": "https://vat-calculator-nigeria.pages.dev/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the VAT rate in Nigeria?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The standard VAT rate in Nigeria is 7.5% under the Nigeria Tax Act 2025, in force from 1 January 2026. Some supplies are zero-rated or exempt, so the rate that applies depends on what is being supplied." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I add 7.5% VAT to a price?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Multiply the amount excluding VAT by 7.5% to get the VAT, or multiply it by 1.075 to get the total including VAT. For example, 200,000 naira ex-VAT plus 15,000 naira VAT equals 215,000 naira." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I remove VAT from a VAT-inclusive amount?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Do not take 7.5% of the inclusive total. The VAT inside a VAT-inclusive amount is the total multiplied by 7.5 divided by 107.5, and the amount excluding VAT is the total divided by 1.075." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between zero-rated and exempt supplies?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Both are charged with no VAT added, but they are not the same: zero-rated supplies are taxable at 0% and input VAT is generally recoverable, while exempt supplies sit outside VAT and input VAT is generally not recoverable." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator decide whether I must register for VAT?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It only does the arithmetic. Whether you must register for and charge VAT depends on your business and supplies; confirm your position with the Nigeria Revenue Service or a tax adviser." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#fff; --fg:#000; --muted:#444; --card:#fff; --line:#000;
+  --soft:#f4f4f4; --btn-bg:#000; --btn-fg:#fff; --focus:#000;
+  --shadow:0 2px 14px rgba(0,0,0,.10); --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#000; --fg:#fff; --muted:#cfcfcf; --card:#0a0a0a; --line:#fff;
+  --soft:#161616; --btn-bg:#fff; --btn-fg:#000; --focus:#fff;
+  --shadow:0 2px 14px rgba(255,255,255,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55; overflow-x:hidden; padding-bottom:64px;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:4px}
+.wrap{max-width:960px; margin:0 auto; padding:0 16px}
+.skip{position:absolute; left:-9999px; top:0; background:var(--btn-bg); color:var(--btn-fg); padding:10px 14px; z-index:60}
+.skip:focus{left:8px; top:8px}
+/* Header */
+header.site{border-bottom:2px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:40}
+.header-in{display:flex; align-items:center; gap:12px; padding:12px 16px; max-width:960px; margin:0 auto}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; font-size:1.05rem; min-width:0}
+.brand span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.logo{flex:0 0 auto; display:block}
+.header-nav{margin-left:auto; display:flex; align-items:center; gap:14px}
+.header-nav a{font-size:.92rem; text-decoration:none; font-weight:600}
+.header-nav a:hover{text-decoration:underline}
+@media(max-width:560px){.header-nav a{display:none}}
+.theme-btn{
+  display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px;
+  border:2px solid var(--line); border-radius:999px; background:var(--card); color:var(--fg); cursor:pointer;
+}
+.theme-btn svg{width:20px; height:20px}
+.icon-sun{display:none}
+html[data-theme="dark"] .icon-sun{display:block}
+html[data-theme="dark"] .icon-moon{display:none}
+/* Ads */
+.ad{
+  margin:18px auto; border:1px dashed var(--muted); border-radius:10px; background:var(--soft);
+  color:var(--muted); display:flex; align-items:center; justify-content:center; text-align:center;
+  font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; max-width:100%; overflow:hidden; padding:6px;
+}
+.ad[data-ad-size="728x90"]{width:728px; height:90px}
+.ad[data-ad-size="300x250"]{width:300px; height:250px}
+.ad[data-ad-size="320x50"]{width:320px; height:50px}
+.ad[data-ad-size="160x600"]{width:160px; height:600px}
+@media(max-width:760px){
+  .ad[data-ad-size="728x90"]{width:320px; height:50px}
+}
+.ad-rail{position:fixed; top:96px; z-index:5; margin:0; display:none}
+.ad-rail-left{left:8px}
+.ad-rail-right{right:8px}
+@media(min-width:1400px){.ad-rail{display:flex}}
+.ad-sticky{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:8px; z-index:45; margin:0;
+  box-shadow:var(--shadow);
+}
+.ad-close{
+  position:absolute; top:-18px; right:2px; width:44px; height:44px; border-radius:999px;
+  border:2px solid var(--line); background:var(--btn-bg); color:var(--btn-fg);
+  font-size:1rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+/* Hero + calculator */
+.hero{padding:28px 0 8px; text-align:center}
+.hero h1{font-size:clamp(1.7rem,5.4vw,2.6rem); line-height:1.15; margin:0 0 10px}
+.hero p{color:var(--muted); max-width:640px; margin:0 auto; font-size:1.02rem}
+.rate-pill{display:inline-block; margin-top:14px; border:2px solid var(--line); border-radius:999px; padding:6px 14px; font-weight:700}
+.calc-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:22px 0 6px; align-items:start}
+@media(max-width:760px){.calc-grid{grid-template-columns:1fr}}
+.card{background:var(--card); border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
+.card h2{margin:0 0 14px; font-size:1.2rem}
+fieldset{border:0; margin:0 0 16px; padding:0}
+legend{font-weight:700; margin-bottom:8px; padding:0}
+.seg{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.seg label,.type-grid label{
+  border:2px solid var(--line); border-radius:12px; padding:12px; cursor:pointer; font-weight:650;
+  display:flex; gap:8px; align-items:flex-start; min-height:48px;
+}
+.seg label small,.type-grid label small{display:block; font-weight:400; color:var(--muted); font-size:.85rem}
+.seg input,.type-grid input{margin-top:3px; width:18px; height:18px; accent-color:#000; flex:0 0 auto}
+html[data-theme="dark"] .seg input,html[data-theme="dark"] .type-grid input{accent-color:#fff}
+.seg label:has(input:checked),.type-grid label:has(input:checked){background:var(--btn-bg); color:var(--btn-fg)}
+.seg label:has(input:checked) small,.type-grid label:has(input:checked) small{color:inherit; opacity:.85}
+.type-grid{display:grid; gap:8px}
+.field{margin-bottom:16px}
+.field label{display:block; font-weight:700; margin-bottom:6px}
+.field .hint{color:var(--muted); font-size:.88rem; margin:4px 0 0}
+.input-row{display:flex; align-items:stretch}
+.input-row .prefix{
+  display:flex; align-items:center; padding:0 12px; border:2px solid var(--line); border-right:0;
+  border-radius:12px 0 0 12px; background:var(--soft); font-weight:800;
+}
+input[type="text" autocomplete="off"]{
+  width:100%; min-width:0; padding:13px 12px; font-size:1.05rem; color:var(--fg);
+  background:var(--card); border:2px solid var(--line); border-radius:12px;
+}
+.input-row input[type="text" autocomplete="off"]{border-radius:0 12px 12px 0}
+input[type="text" autocomplete="off"][aria-invalid="true"]{outline:3px solid var(--focus); outline-offset:1px}
+.error{color:inherit; font-weight:700; border-left:4px solid var(--line); padding:6px 10px; margin:10px 0 0; display:none}
+.error.show{display:block}
+.btn-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:4px}
+button.btn{
+  border:2px solid var(--line); border-radius:12px; padding:12px 18px; min-height:48px;
+  font-size:1rem; font-weight:750; cursor:pointer; background:var(--btn-bg); color:var(--btn-fg);
+}
+button.btn.secondary{background:var(--card); color:var(--fg)}
+/* Results */
+.result-main{border:2px solid var(--line); border-radius:12px; padding:16px; text-align:center; margin-bottom:14px}
+.result-main .label{color:var(--muted); font-weight:650; font-size:.92rem}
+.result-main .value{font-size:clamp(1.7rem,6vw,2.3rem); font-weight:850; line-height:1.15; overflow-wrap:anywhere}
+table.breakdown{width:100%; border-collapse:collapse; font-size:.98rem}
+table.breakdown th,table.breakdown td{padding:9px 4px; border-bottom:1px solid var(--muted); text-align:left; vertical-align:top}
+table.breakdown td{text-align:right; font-weight:700; overflow-wrap:anywhere}
+table.breakdown tr.total th,table.breakdown tr.total td{border-bottom:0; font-size:1.05rem}
+.check-line{background:var(--soft); border-radius:10px; padding:10px 12px; margin-top:14px; font-size:.93rem; overflow-wrap:anywhere}
+.type-note{margin-top:12px; font-size:.95rem}
+/* Sections */
+section.block{padding:26px 0 4px}
+section.block h2{font-size:1.45rem; margin:0 0 12px}
+.guide-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+@media(max-width:760px){.guide-grid{grid-template-columns:1fr}}
+.guide{border:2px solid var(--line); border-radius:var(--radius); padding:16px; background:var(--card)}
+.guide h3{margin:0 0 8px; font-size:1.05rem}
+.guide p{margin:0; color:var(--muted)}
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; counter-reset:step}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{border:2px solid var(--line); border-radius:var(--radius); padding:16px; background:var(--card)}
+.step .num{
+  width:36px; height:36px; border-radius:999px; background:var(--btn-bg); color:var(--btn-fg);
+  display:flex; align-items:center; justify-content:center; font-weight:850; margin-bottom:10px;
+}
+.step h3{margin:0 0 6px; font-size:1.02rem}
+.step p{margin:0; color:var(--muted)}
+.formula{border:2px solid var(--line); border-radius:var(--radius); padding:16px 18px; background:var(--soft); overflow-wrap:anywhere}
+.formula p{margin:6px 0}
+details.faq{border:2px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px; background:var(--card)}
+details.faq summary{font-weight:750; cursor:pointer; min-height:44px;display:flex;align-items:center}
+details.faq p{color:var(--muted); margin:10px 0 0}
+.sources li{margin-bottom:8px; overflow-wrap:anywhere}
+.disclaimer{border:2px solid var(--line); border-radius:var(--radius); padding:16px 18px; background:var(--soft)}
+.disclaimer p{margin:6px 0}
+/* Footer */
+footer.site{background:#000; color:#fff; margin-top:34px; padding:30px 0 90px}
+footer.site a{color:#fff}
+.footer-brand{display:flex; align-items:center; gap:10px; font-weight:800; margin-bottom:14px}
+.footer-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+@media(max-width:640px){.footer-grid{grid-template-columns:1fr}}
+footer.site h2{font-size:1rem; margin:0 0 10px}
+footer.site ul{list-style:none; margin:0; padding:0}
+footer.site li{margin-bottom:8px}
+.footer-note{color:#cfcfcf; font-size:.9rem; margin-top:18px}
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to calculator</a>
+
+<div class="ad ad-rail ad-rail-left" data-ad-size="160x600" data-ad-slot="left-rail" aria-hidden="true">Advertisement<br>160×600</div>
+<div class="ad ad-rail ad-rail-right" data-ad-size="160x600" data-ad-slot="right-rail" aria-hidden="true">Advertisement<br>160×600</div>
+
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="./" aria-label="VAT Calculator Nigeria home">
+      <svg class="logo" width="40" height="40" viewBox="0 0 64 64" role="img" aria-label="VAT Calculator Nigeria logo"><rect width="64" height="64" rx="14" fill="#000" stroke="#fff" stroke-width="2"/><circle cx="22" cy="22" r="7" fill="none" stroke="#fff" stroke-width="5"/><circle cx="42" cy="42" r="7" fill="none" stroke="#fff" stroke-width="5"/><path d="M45 15 19 49" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+      <span>VAT Calculator Nigeria</span>
+    </a>
+    <nav class="header-nav" aria-label="Page">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#faq">FAQ</a>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="ad" data-ad-size="728x90" data-mobile-size="320x50" data-ad-slot="header-leaderboard" aria-hidden="true">Advertisement 728×90</div>
+
+  <div class="hero">
+    <h1>VAT Calculator Nigeria</h1>
+    <p>Add 7.5% VAT to a price, or remove VAT from a VAT-inclusive total — with a clear net, VAT and gross breakdown for your invoice.</p>
+    <span class="rate-pill">Standard rate: 7.5%</span>
+  </div>
+
+  <div class="calc-grid" id="calculator">
+    <form class="card" id="vatForm" novalidate>
+      <h2>Calculate VAT</h2>
+
+      <fieldset>
+        <legend>What do you want to do?</legend>
+        <div class="seg">
+          <label>
+            <input type="radio" name="mode" value="add" checked>
+            <span>Add VAT<small>My amount excludes VAT</small></span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="remove">
+            <span>Remove VAT<small>My amount includes VAT</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Supply type</legend>
+        <div class="type-grid">
+          <label>
+            <input type="radio" name="supply" value="standard" checked>
+            <span>Standard rate — 7.5%<small>Most taxable goods and services</small></span>
+          </label>
+          <label>
+            <input type="radio" name="supply" value="zero">
+            <span>Zero-rated — 0%<small>Taxable at 0%, e.g. basic food, medical and education supplies</small></span>
+          </label>
+          <label>
+            <input type="radio" name="supply" value="exempt">
+            <span>Exempt — no VAT<small>Outside VAT, e.g. land/buildings including rent</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="amount" id="amountLabel">Amount per item, excluding VAT (₦)</label>
+        <div class="input-row">
+          <span class="prefix" aria-hidden="true">₦</span>
+          <input type="text" autocomplete="off" id="amount" name="amount" inputmode="decimal" min="0" step="0.01" value="200000" aria-describedby="amountHint formError">
+        </div>
+        <p class="hint" id="amountHint">Enter the price before VAT is added.</p>
+      </div>
+
+      <div class="field">
+        <label for="quantity">Quantity</label>
+        <input type="text" autocomplete="off" id="quantity" name="quantity" inputmode="numeric" min="1" step="1" value="1" aria-describedby="quantityHint formError">
+        <p class="hint" id="quantityHint">Use quantity for an invoice total. Leave as 1 for a single amount.</p>
+      </div>
+
+      <p class="error" id="formError" role="alert"></p>
+
+      <div class="btn-row">
+        <button class="btn secondary" type="button" id="resetBtn">Reset</button>
+        <button class="btn secondary" type="button" id="copyBtn">Copy result</button>
+      </div>
+      <p class="hint" id="copyStatus" aria-live="polite"></p>
+    </form>
+
+    <section class="card" aria-labelledby="resultHeading">
+      <h2 id="resultHeading">Your VAT breakdown</h2>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="result-main">
+          <div class="label" id="headlineLabel">Invoice total incl. VAT</div>
+          <div class="value" id="headlineValue">₦215,000.00</div>
+        </div>
+        <table class="breakdown">
+          <tbody>
+            <tr><th scope="row">Amount ex-VAT (net)</th><td id="netValue">₦200,000.00</td></tr>
+            <tr><th scope="row" id="vatRowLabel">VAT at 7.5%</th><td id="vatValue">₦15,000.00</td></tr>
+            <tr class="total"><th scope="row">Total incl. VAT (gross)</th><td id="grossValue">₦215,000.00</td></tr>
+            <tr><th scope="row">Per item ex-VAT</th><td id="unitNetValue">₦200,000.00</td></tr>
+            <tr><th scope="row">Per item VAT</th><td id="unitVatValue">₦15,000.00</td></tr>
+            <tr><th scope="row">Per item incl. VAT</th><td id="unitGrossValue">₦215,000.00</td></tr>
+          </tbody>
+        </table>
+        <p class="check-line" id="checkLine">Check: ₦200,000.00 × 1.075 = ₦215,000.00</p>
+        <p class="type-note" id="typeNote">Standard-rated supply: VAT is charged at 7.5% of the amount excluding VAT.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="ad" data-ad-size="320x50" data-ad-slot="below-calculator-banner" aria-hidden="true">Advertisement 320×50</div>
+  <div class="ad" data-ad-size="300x250" data-ad-slot="hero-rectangle" aria-hidden="true">Advertisement<br>300×250</div>
+
+  <section class="block" aria-labelledby="guideHeading">
+    <h2 id="guideHeading">Which VAT treatment applies?</h2>
+    <div class="guide-grid">
+      <article class="guide">
+        <h3>Standard rate — 7.5%</h3>
+        <p>Most taxable goods and services in Nigeria attract VAT at the standard rate of 7.5% under the Nigeria Tax Act 2025. The seller charges it on top of the ex-VAT price.</p>
+      </article>
+      <article class="guide">
+        <h3>Zero-rated — 0%</h3>
+        <p>Some supplies are taxable at 0%, including basic food items, medical and pharmaceutical products, educational books and materials, and exported goods and services. Input VAT is generally recoverable.</p>
+      </article>
+      <article class="guide">
+        <h3>Exempt — no VAT</h3>
+        <p>Exempt supplies sit outside VAT and no VAT is charged — for example land and buildings including rent, and shared passenger road transport. Input VAT is generally not recoverable. A few items, such as petroleum products, are suspended from VAT collection until a ministerial order commences it.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="ad" data-ad-size="300x250" data-ad-slot="in-feed-guide" aria-hidden="true">Advertisement<br>300×250</div>
+
+  <section class="block" id="how-it-works" aria-labelledby="howHeading">
+    <h2 id="howHeading">How it works</h2>
+    <div class="steps">
+      <article class="step">
+        <div class="num" aria-hidden="true">1</div>
+        <h3>Pick add or remove</h3>
+        <p>Choose “Add VAT” if your amount excludes VAT, or “Remove VAT” if the amount you have already includes it. The label on the amount box changes so there is no mix-up.</p>
+      </article>
+      <article class="step">
+        <div class="num" aria-hidden="true">2</div>
+        <h3>Choose the supply type</h3>
+        <p>Standard 7.5%, zero-rated 0%, or exempt. If you are not sure which list your supply falls under, check the official sources below before invoicing.</p>
+      </article>
+      <article class="step">
+        <div class="num" aria-hidden="true">3</div>
+        <h3>Read the breakdown</h3>
+        <p>You get the net amount, the VAT, and the gross total — per item and for the full invoice quantity — rounded to the nearest kobo.</p>
+      </article>
+    </div>
+    <div class="formula" style="margin-top:14px">
+      <p><strong>Adding VAT:</strong> VAT = amount ex-VAT × 7.5% &nbsp;•&nbsp; Total = amount ex-VAT × 1.075</p>
+      <p><strong>Removing VAT:</strong> VAT = total incl. VAT × 7.5 ÷ 107.5 &nbsp;•&nbsp; Amount ex-VAT = total ÷ 1.075</p>
+      <p>Never remove VAT by taking 7.5% of the VAT-inclusive total — that understates the net amount.</p>
+    </div>
+  </section>
+
+  <div class="ad" data-ad-size="728x90" data-mobile-size="320x50" data-ad-slot="in-feed-how" aria-hidden="true">Advertisement 728×90</div>
+
+  <section class="block" aria-labelledby="examplesHeading">
+    <h2 id="examplesHeading">Worked examples</h2>
+    <div class="guide-grid">
+      <article class="guide">
+        <h3>Adding VAT</h3>
+        <p>A service priced at ₦200,000 ex-VAT attracts VAT of ₦15,000 (7.5% of ₦200,000). The customer pays ₦215,000 in total.</p>
+      </article>
+      <article class="guide">
+        <h3>Removing VAT</h3>
+        <p>A receipt total of ₦537,500 incl. VAT contains VAT of ₦37,500 (₦537,500 × 7.5 ÷ 107.5). The amount ex-VAT is ₦500,000.</p>
+      </article>
+      <article class="guide">
+        <h3>Invoice quantity</h3>
+        <p>Enter the per-item price and quantity, and the calculator works out VAT on the full invoice line, then shows the per-item figures underneath.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="ad" data-ad-size="300x250" data-ad-slot="in-feed-examples" aria-hidden="true">Advertisement<br>300×250</div>
+
+  <section class="block" id="faq" aria-labelledby="faqHeading">
+    <h2 id="faqHeading">Frequently asked questions</h2>
+    <details class="faq">
+      <summary>What is the VAT rate in Nigeria?</summary>
+      <p>The standard VAT rate in Nigeria is 7.5% under the Nigeria Tax Act 2025, in force from 1 January 2026. Some supplies are zero-rated or exempt, so the rate that applies depends on what is being supplied.</p>
+    </details>
+    <details class="faq">
+      <summary>How do I add 7.5% VAT to a price?</summary>
+      <p>Multiply the amount excluding VAT by 7.5% to get the VAT, or multiply it by 1.075 to get the total including VAT. For example, ₦200,000 ex-VAT plus ₦15,000 VAT equals ₦215,000.</p>
+    </details>
+    <details class="faq">
+      <summary>How do I remove VAT from a VAT-inclusive amount?</summary>
+      <p>Do not take 7.5% of the inclusive total. The VAT inside a VAT-inclusive amount is the total multiplied by 7.5 divided by 107.5, and the amount excluding VAT is the total divided by 1.075.</p>
+    </details>
+    <details class="faq">
+      <summary>What is the difference between zero-rated and exempt supplies?</summary>
+      <p>Both are charged with no VAT added, but they are not the same: zero-rated supplies are taxable at 0% and input VAT is generally recoverable, while exempt supplies sit outside VAT and input VAT is generally not recoverable.</p>
+    </details>
+    <details class="faq">
+      <summary>Does this calculator decide whether I must register for VAT?</summary>
+      <p>No. It only does the arithmetic. Whether you must register for and charge VAT depends on your business and supplies; confirm your position with the Nigeria Revenue Service or a tax adviser.</p>
+    </details>
+  </section>
+
+  <div class="ad" data-ad-size="728x90" data-mobile-size="320x50" data-ad-slot="in-feed-faq" aria-hidden="true">Advertisement 728×90</div>
+
+  <section class="block" aria-labelledby="sourcesHeading">
+    <h2 id="sourcesHeading">Official sources</h2>
+    <ul class="sources">
+      <li><a href="https://www.nrs.gov.ng/tax-services/value-added-tax" target="_blank" rel="noopener">Nigeria Revenue Service — Value Added Tax</a></li>
+      <li><a href="https://lirs.gov.ng/assets/docs/Gazette%20-%20NIGERIA%20TAX%20ACT,%202025.pdf" target="_blank" rel="noopener">Nigeria Tax Act 2025 (gazette PDF)</a></li>
+    </ul>
+  </section>
+
+  <div class="ad" data-ad-size="300x250" data-ad-slot="in-feed-sources" aria-hidden="true">Advertisement<br>300×250</div>
+
+  <section class="block" aria-labelledby="disclaimerHeading">
+    <h2 id="disclaimerHeading">Disclaimer</h2>
+    <div class="disclaimer">
+      <p>Standard VAT rate 7.5% under the Nigeria Tax Act 2025 (from 1 January 2026). Some supplies are zero-rated or exempt, and whether you must register for and charge VAT depends on your business — confirm with the Nigeria Revenue Service or a tax adviser. Rates and lists can change; check the current position before invoicing.</p>
+      <p>Checked 30 December 2026. A VAT Modification Order has been reported for 1 January 2027, subject to gazetting; it is not applied here. Re-check the current rate and lists before relying on this calculator in 2027.</p>
+      <p>Your figures are calculated in your browser and are never stored or sent anywhere.</p>
+    </div>
+  </section>
+
+  <div class="ad" data-ad-size="300x250" data-ad-slot="pre-footer-rectangle" aria-hidden="true">Advertisement<br>300×250</div>
+  <div class="ad" data-ad-size="728x90" data-mobile-size="320x50" data-ad-slot="footer-leaderboard" aria-hidden="true">Advertisement 728×90</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-brand">
+      <svg class="logo" width="40" height="40" viewBox="0 0 64 64" role="img" aria-label="VAT Calculator Nigeria logo"><rect width="64" height="64" rx="14" fill="#fff"/><circle cx="22" cy="22" r="7" fill="none" stroke="#000" stroke-width="5"/><circle cx="42" cy="42" r="7" fill="none" stroke="#000" stroke-width="5"/><path d="M45 15 19 49" stroke="#000" stroke-width="5" stroke-linecap="round"/></svg>
+      <span>VAT Calculator Nigeria</span>
+    </div>
+    <div class="footer-grid">
+      <nav aria-label="More Nigeria calculators">
+        <h2>More Nigeria calculators</h2>
+        <ul>
+          <li><a href="https://paye-calculator-nigeria.pages.dev/" rel="noopener">PAYE Calculator Nigeria</a></li>
+          <li><a href="https://electricity-bill-calculator-nigeria.pages.dev/" rel="noopener">Electricity Bill Calculator Nigeria</a></li>
+          <li><a href="https://generator-fuel-cost-calculator-nigeria.pages.dev/" rel="noopener">Generator Fuel Cost Calculator Nigeria</a></li>
+          <li><a href="https://salary-calculator-nigeria.pages.dev/" rel="noopener">Salary Calculator Nigeria</a></li>
+          <li><a href="https://loan-calculator-nigeria.pages.dev/" rel="noopener">Loan Calculator Nigeria</a></li>
+          <li><a href="https://rent-calculator-nigeria.pages.dev/" rel="noopener">Rent Calculator Nigeria</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>About this calculator</h2>
+        <p>Free VAT arithmetic for Nigerian invoices at the standard 7.5% rate, with zero-rated and exempt modes explained. Checked 30 December 2026 against Nigeria Tax Act 2025 sources.</p>
+      </div>
+    </div>
+    <p class="footer-note">Estimates only — confirm your VAT position with the Nigeria Revenue Service or a tax adviser before invoicing.</p>
+  </div>
+</footer>
+
+<div class="ad ad-sticky" data-ad-size="320x50" data-ad-slot="sticky-bottom" id="stickyAd">
+  <span>Advertisement 320×50</span>
+  <button class="ad-close" id="stickyClose" type="button" aria-label="Close advertisement">&times;</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var RATE = 0.075;
+
+  /* Theme toggle — theme preference only is stored, never financial inputs. */
+  var toggle = document.getElementById('themeToggle');
+  function syncToggle(){
+    var dark = document.documentElement.dataset.theme === 'dark';
+    toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  toggle.addEventListener('click', function(){
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch(e) {}
+    syncToggle();
+  });
+  syncToggle();
+
+  /* Sticky ad close */
+  var sticky = document.getElementById('stickyAd');
+  document.getElementById('stickyClose').addEventListener('click', function(){
+    sticky.remove();
+    document.body.style.paddingBottom = '0';
+  });
+
+  var form = document.getElementById('vatForm');
+  var amountEl = document.getElementById('amount');
+  var quantityEl = document.getElementById('quantity');
+  var amountLabel = document.getElementById('amountLabel');
+  var amountHint = document.getElementById('amountHint');
+  var errorEl = document.getElementById('formError');
+  var copyStatus = document.getElementById('copyStatus');
+
+  var fmt = new Intl.NumberFormat('en-NG', { style:'currency', currency:'NGN', minimumFractionDigits:2, maximumFractionDigits:2 });
+  function money(n){ return fmt.format(n); }
+  function roundKobo(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+
+  function selected(name){
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  var NOTES = {
+    standard: 'Standard-rated supply: VAT is charged at 7.5% of the amount excluding VAT.',
+    zero: 'Zero-rated supply: taxable at 0%, so no VAT is added. Input VAT on related costs is generally recoverable — this is different from exempt.',
+    exempt: 'Exempt supply: outside VAT, so no VAT is charged. Input VAT on related costs is generally not recoverable — this is different from zero-rated.'
+  };
+
+  function compute(amount, quantity, mode, supply){
+    var rate = supply === 'standard' ? RATE : 0;
+    var lineEntered = roundKobo(amount * quantity);
+    var net, vat, gross;
+    if (mode === 'add') {
+      net = lineEntered;
+      vat = roundKobo(net * rate);
+      gross = roundKobo(net + vat);
+    } else {
+      gross = lineEntered;
+      vat = rate === 0 ? 0 : roundKobo(gross * RATE / 1.075);
+      net = roundKobo(gross - vat);
+    }
+    return { net: net, vat: vat, gross: gross, rate: rate };
+  }
+
+  function setText(id, text){ document.getElementById(id).textContent = text; }
+
+  function calculate(){
+    var mode = selected('mode');
+    var supply = selected('supply');
+    var amount = parseFloat(String(amountEl.value).replace(/,/g,''));
+    var quantity = parseFloat(String(quantityEl.value).replace(/,/g,''));
+    var errors = [];
+
+    amountLabel.textContent = mode === 'add'
+      ? 'Amount per item, excluding VAT (₦)'
+      : 'Amount per item, including VAT (₦)';
+    amountHint.textContent = mode === 'add'
+      ? 'Enter the price before VAT is added.'
+      : 'Enter the total price that already includes VAT.';
+
+    if (amountEl.value.trim() === '' || !isFinite(amount) || amount < 0) {
+      errors.push('Enter an amount of ₦0 or more.');
+      amountEl.setAttribute('aria-invalid', 'true');
+    } else if (amount > 999999999999) {
+      errors.push('That amount is too large for this calculator.');
+      amountEl.setAttribute('aria-invalid', 'true');
+    } else {
+      amountEl.removeAttribute('aria-invalid');
+    }
+
+    if (quantityEl.value.trim() === '' || !isFinite(quantity) || quantity < 1 || Math.floor(quantity) !== quantity) {
+      errors.push('Quantity must be a whole number of 1 or more.');
+      quantityEl.setAttribute('aria-invalid', 'true');
+    } else if (quantity > 100000) {
+      errors.push('Quantity is too large for this calculator (maximum 100,000).');
+      quantityEl.setAttribute('aria-invalid', 'true');
+    } else {
+      quantityEl.removeAttribute('aria-invalid');
+    }
+
+    if (errors.length) {
+      errorEl.textContent = errors.join(' ');
+      errorEl.classList.add('show');
+      return null;
+    }
+    errorEl.textContent = '';
+    errorEl.classList.remove('show');
+
+    var r = compute(amount, quantity, mode, supply);
+    setText('headlineLabel', quantity > 1 ? 'Invoice total incl. VAT' : 'Total incl. VAT');
+    setText('headlineValue', money(r.gross));
+    setText('netValue', money(r.net));
+    setText('vatRowLabel', supply === 'standard' ? 'VAT at 7.5%' : (supply === 'zero' ? 'VAT at 0% (zero-rated)' : 'VAT (exempt)'));
+    setText('vatValue', money(r.vat));
+    setText('grossValue', money(r.gross));
+    setText('unitNetValue', money(r.net / quantity));
+    setText('unitVatValue', money(r.vat / quantity));
+    setText('unitGrossValue', money(r.gross / quantity));
+
+    var check;
+    if (supply !== 'standard') {
+      check = 'Check: no VAT is added, so net and gross are the same: ' + money(r.net) + '.';
+    } else if (mode === 'add') {
+      check = 'Check: ' + money(r.net) + ' × 1.075 = ' + money(r.gross) + '.';
+    } else {
+      check = 'Check: ' + money(r.gross) + ' × 7.5 ÷ 107.5 = ' + money(r.vat) + ' VAT; ' + money(r.net) + ' × 1.075 = ' + money(r.gross) + '.';
+    }
+    setText('checkLine', check);
+    setText('typeNote', NOTES[supply]);
+    return { mode: mode, supply: supply, quantity: quantity, result: r };
+  }
+
+  form.addEventListener('input', calculate);
+  form.addEventListener('change', calculate);
+  form.addEventListener('submit', function(e){ e.preventDefault(); calculate(); });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    form.reset();
+    copyStatus.textContent = '';
+    calculate();
+    amountEl.focus();
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var state = calculate();
+    if (!state) { copyStatus.textContent = 'Fix the highlighted fields first.'; return; }
+    var r = state.result;
+    var text = 'VAT Calculator Nigeria\n' +
+      'Amount ex-VAT: ' + money(r.net) + '\n' +
+      'VAT: ' + money(r.vat) + '\n' +
+      'Total incl. VAT: ' + money(r.gross);
+    function done(){ copyStatus.textContent = 'Result copied.'; }
+    function fail(){ copyStatus.textContent = 'Copy was blocked by your browser — the figures are shown above.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      fail();
+    }
+  });
+
+  calculate();
+})();
+</script>
+</body>
+</html>
